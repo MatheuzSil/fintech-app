@@ -38,6 +38,9 @@ export const despesaService = {
     if (userData) {
       const user = JSON.parse(userData);
       usuarioId = user.id;
+      console.log('👤 Usuário logado encontrado:', user);
+    } else {
+      console.log('⚠️ Nenhum usuário logado encontrado, usando fallback ID 1');
     }
     
     console.log('💰 Criando despesa para usuário:', usuarioId);
@@ -45,8 +48,22 @@ export const despesaService = {
       ...despesa,
       usuario: { id: usuarioId },
     };
-    const response = await api.post('/despesas', despesaData);
-    return response.data;
+    
+    console.log('📤 Dados enviados para o backend:', JSON.stringify(despesaData, null, 2));
+    
+    try {
+      const response = await api.post('/despesas', despesaData);
+      console.log('✅ Despesa criada com sucesso:', response.data);
+      return response.data;
+    } catch (error) {
+      console.error('❌ Erro detalhado ao criar despesa:', {
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        data: error.response?.data,
+        message: error.message
+      });
+      throw error;
+    }
   },
 
   // Atualizar despesa

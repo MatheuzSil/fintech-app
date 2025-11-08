@@ -4,12 +4,30 @@ export const dashboardService = {
   // Buscar resumo financeiro calculado no frontend (enquanto não há endpoint específico)
   buscarResumoFinanceiro: async () => {
     try {
-      // Buscar dados de todas as fontes
+      // Pegar usuário logado para filtrar dados apenas dele
+      const userData = localStorage.getItem('fintechUser');
+      let usuarioId = 1; // fallback
+      
+      if (userData) {
+        const user = JSON.parse(userData);
+        usuarioId = user.id;
+        console.log('📊 Dashboard: Buscando dados do usuário:', usuarioId);
+      } else {
+        console.log('⚠️ Dashboard: Nenhum usuário logado encontrado, usando fallback ID 1');
+      }
+
+      // Buscar dados APENAS do usuário logado
       const [receitas, despesas, investimentos] = await Promise.all([
-        api.get('/receitas'),
-        api.get('/despesas'),
-        api.get('/investimentos'),
+        api.get(`/receitas/usuario/${usuarioId}`),
+        api.get(`/despesas/usuario/${usuarioId}`),
+        api.get(`/investimentos/usuario/${usuarioId}`),
       ]);
+
+      console.log('✅ Dashboard: Dados recebidos:', {
+        receitas: receitas.data?.length || 0,
+        despesas: despesas.data?.length || 0, 
+        investimentos: investimentos.data?.length || 0
+      });
 
       const receitasData = receitas.data || [];
       const despesasData = despesas.data || [];
@@ -40,8 +58,9 @@ export const dashboardService = {
         })
         .reduce((total, d) => total + (d.valor || 0), 0);
 
+      // Para investimentos, usar valorAplicado em vez de valor
       const totalInvestimentos = investimentosData.reduce(
-        (total, i) => total + (i.valor || 0),
+        (total, i) => total + (i.valorAplicado || i.valor || 0),
         0
       );
 

@@ -1,70 +1,295 @@
-# Getting Started with Create React App
+# 💰 Mais Din Din - Sistema Fintech
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Uma aplicação completa de gestão financeira pessoal desenvolvida com **Spring Boot** (backend) e **ReactJS** (frontend), integrada ao banco de dados **Oracle**.
 
-## Available Scripts
+## 📋 Índice
 
-In the project directory, you can run:
+- [Sobre o Projeto](#sobre-o-projeto)
+- [Tecnologias](#tecnologias)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação e Execução](#instalação-e-execução)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Funcionalidades](#funcionalidades)
+- [API Endpoints](#api-endpoints)
+- [Contribuição](#contribuição)
 
-### `npm start`
+## 🎯 Sobre o Projeto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+O **Mais Din Din** é uma plataforma fintech completa que permite aos usuários gerenciar suas finanças pessoais através de:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- 💸 **Controle de Despesas**
+- 💰 **Gestão de Receitas** 
+- 📈 **Acompanhamento de Investimentos**
+- 📊 **Dashboard com resumo financeiro**
+- 👤 **Sistema de autenticação seguro**
 
-### `npm test`
+## 🛠 Tecnologias
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Backend
+- **Java 17+**
+- **Spring Boot 3.x**
+- **Spring Data JPA**
+- **Spring Security + JWT**
+- **Oracle Database**
+- **Maven**
 
-### `npm run build`
+### Frontend  
+- **React 18**
+- **React Router DOM**
+- **Axios**
+- **CSS Modules**
+- **Context API**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Banco de Dados
+- **Oracle Database** (Instância FIAP)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ⚙️ Pré-requisitos
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Antes de executar o projeto, certifique-se de ter instalado:
 
-### `npm run eject`
+- **Java JDK 17+** - [Download](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
+- **Node.js 16+** - [Download](https://nodejs.org/)
+- **Git** - [Download](https://git-scm.com/)
+- **IDE** (IntelliJ IDEA BACK-END, VS Code FRONT-END)
+- **BACKEND** (No back o maven ja vem na pasta, só é necessario fazer o reload do maven para funcionar e depois só rodar o arquivo MaisDinDinApplication)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🚀 Instalação e Execução
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1️⃣ Clone o Repositório
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone <url-do-repositorio>
+cd fiap
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2️⃣ Configuração do Backend
 
-## Learn More
+1. **Navegue para o diretório do backend:**
+   ```bash
+   cd MaisDinDin
+   ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+2. **Configure o banco de dados Oracle:**
+   
+   Edite o arquivo `src/main/resources/application.properties`:
+   ```properties
+   # Configurações do Oracle Database FIAP
+   spring.datasource.url=jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL
+   spring.datasource.username=SEU_RM
+   spring.datasource.password=SUA_SENHA
+   spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+   
+   # JPA/Hibernate
+   spring.jpa.hibernate.ddl-auto=update
+   spring.jpa.show-sql=true
+   spring.jpa.properties.hibernate.format_sql=true
+   
+   # Desabilitar Spring Security (para desenvolvimento)
+   spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+3. **Execute o backend:**
+   ```bash
+   mvn spring-boot:run
+   ```
+   
+   Ou via IDE: Execute a classe `MaisDinDinApplication.java`
 
-### Code Splitting
+4. **Verifique se está rodando:**
+   - Backend disponível em: `http://localhost:8080`
+   - API Documentation: `http://localhost:8080/api`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 3️⃣ Configuração do Frontend
 
-### Analyzing the Bundle Size
+1. **Navegue para o diretório do frontend:**
+   ```bash
+   cd fintech-app
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-### Making a Progressive Web App
+3. **Configure a URL da API:**
+   
+   Verifique o arquivo `src/services/api.js`:
+   ```javascript
+   const API_URL = 'http://localhost:8080/api';
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4. **Execute o frontend:**
+   ```bash
+   npm start
+   ```
 
-### Advanced Configuration
+5. **Acesse a aplicação:**
+   - Frontend disponível em: `http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📁 Estrutura do Projeto
 
-### Deployment
+```
+fiap/
+├── MaisDinDin/                     # Backend Spring Boot
+│   ├── src/main/java/br/com/fiap/MaisDinDin/
+│   │   ├── controller/             # Controllers REST
+│   │   ├── model/                  # Entidades JPA
+│   │   ├── repository/             # Repositories
+│   │   ├── service/                # Camada de serviço
+│   │   └── config/                 # Configurações
+│   ├── src/main/resources/
+│   │   └── application.properties  # Configurações do Spring
+│   └── pom.xml                     # Dependências Maven
+│
+└── fintech-app/                    # Frontend React
+    ├── public/                     # Arquivos públicos
+    ├── src/
+    │   ├── components/             # Componentes React
+    │   ├── pages/                  # Páginas da aplicação
+    │   ├── services/               # Serviços de API
+    │   ├── contexts/               # Context API
+    │   └── styles/                 # Estilos CSS
+    ├── package.json                # Dependências npm
+    └── README.md                   # Este arquivo
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## ✨ Funcionalidades
 
-### `npm run build` fails to minify
+### 🔐 Autenticação
+- [x] Cadastro de usuário
+- [x] Login seguro com JWT
+- [x] Validação de formulários
+- [x] Controle de sessão
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 💸 Gestão de Despesas
+- [x] Listar despesas
+- [x] Adicionar nova despesa
+- [x] Editar despesa existente
+- [x] Excluir despesa
+- [x] Filtros por categoria
+
+### 💰 Controle de Receitas
+- [x] Listar receitas
+- [x] Adicionar nova receita
+- [x] Editar receita existente
+- [x] Excluir receita
+- [x] Categorização de receitas
+
+### 📈 Acompanhamento de Investimentos
+- [x] Listar investimentos
+- [x] Adicionar novo investimento
+- [x] Editar investimento existente
+- [x] Excluir investimento
+- [x] Tipos de investimento
+
+### 📊 Dashboard
+- [x] Saldo atual calculado
+- [x] Total de receitas do mês
+- [x] Total de despesas do mês
+- [x] Total em investimentos
+- [x] Resumo financeiro
+- [x] Próximas funcionalidades
+
+### 👤 Perfil do Usuário
+- [x] Dados isolados por usuário
+- [x] Cada usuário vê apenas seus dados
+- [x] Segurança de acesso
+
+## 📡 API Endpoints
+
+### Autenticação
+```
+POST   /api/auth/login     # Login do usuário
+POST   /api/auth/register  # Cadastro de usuário
+```
+
+### Usuários
+```
+GET    /api/usuarios            # Listar usuários
+GET    /api/usuarios/{id}       # Buscar usuário por ID
+POST   /api/usuarios            # Criar usuário
+PUT    /api/usuarios/{id}       # Atualizar usuário
+DELETE /api/usuarios/{id}       # Deletar usuário
+```
+
+### Despesas
+```
+GET    /api/despesas                    # Listar todas as despesas
+GET    /api/despesas/{id}               # Buscar despesa por ID
+GET    /api/despesas/usuario/{usuarioId} # Despesas de um usuário
+POST   /api/despesas                    # Criar despesa
+PUT    /api/despesas/{id}               # Atualizar despesa
+DELETE /api/despesas/{id}               # Deletar despesa
+```
+
+### Receitas
+```
+GET    /api/receitas                    # Listar todas as receitas
+GET    /api/receitas/{id}               # Buscar receita por ID
+GET    /api/receitas/usuario/{usuarioId} # Receitas de um usuário
+POST   /api/receitas                    # Criar receita
+PUT    /api/receitas/{id}               # Atualizar receita
+DELETE /api/receitas/{id}               # Deletar receita
+```
+
+### Investimentos
+```
+GET    /api/investimentos                    # Listar todos os investimentos
+GET    /api/investimentos/{id}               # Buscar investimento por ID
+GET    /api/investimentos/usuario/{usuarioId} # Investimentos de um usuário
+POST   /api/investimentos                    # Criar investimento
+PUT    /api/investimentos/{id}               # Atualizar investimento
+DELETE /api/investimentos/{id}               # Deletar investimento
+```
+
+## 🎨 Como Usar
+
+1. **Cadastre-se** na aplicação
+2. **Faça login** com suas credenciais
+3. **Adicione receitas** para controlar sua renda
+4. **Registre despesas** para acompanhar gastos
+5. **Cadastre investimentos** para monitorar aplicações
+6. **Visualize o dashboard** para resumo financeiro
+
+## 🛠 Resolução de Problemas
+
+### Backend não inicia
+- Verifique se o Java 17+ está instalado
+- Confirme as credenciais do Oracle no `application.properties`
+- Teste conexão com o banco Oracle
+
+### Frontend não conecta com a API
+- Verifique se o backend está rodando na porta 8080
+- Confirme a URL da API no arquivo `src/services/api.js`
+- Verifique o console do navegador para erros
+
+### Erro de CORS
+- Confirme que `@CrossOrigin(origins = "*")` está nos controllers
+- Verifique configuração de CORS no Spring Boot
+
+## 👥 Contribuição
+
+Este projeto foi desenvolvido como parte do curso da **FIAP** para demonstrar integração completa entre:
+
+- **Java Spring Boot** (Backend)
+- **ReactJS** (Frontend) 
+- **Oracle Database** (Banco de dados)
+
+## 📄 Licença
+
+Este projeto é desenvolvido para fins acadêmicos como parte do curso da FIAP.
+
+---
+
+**Desenvolvido com ❤️ para FIAP - 2024**
+
+### 🚀 Próximos Passos
+- [ ] Relatórios em PDF
+- [ ] Gráficos interativos
+- [ ] Exportação de dados
+- [ ] Notificações push
+- [ ] Planejamento de metas
+
+---
+
+**🎯 Projeto completo e funcional!** Todas as funcionalidades implementadas e testadas.
